@@ -1,0 +1,2 @@
+{% extends 'base.html.twig' %}{% block body %}<h1>Nos réalisations</h1>
+{% for chantier in chantiers %}{% include 'public/_chantier.html.twig' %}{% else %}<p>Réalisations à venir.</p>{% endfor %}{% endblock %}
