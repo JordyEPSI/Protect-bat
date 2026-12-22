@@ -286,3 +286,65 @@ article {
     background-color: var(--couleur-creme);
     font-size: 14px;
 }
+
+/* Pied de page commun */
+.site-footer {
+    width: 100%;
+    margin-top: 64px;
+    padding-block: 48px 24px;
+    background-color: var(--couleur-marine);
+    color: var(--couleur-blanche);
+}
+
+.footer-contenu,
+.footer-mention {
+    width: min(100% - 32px, var(--largeur-contenu));
+    margin-inline: auto;
+}
+
+.footer-contenu {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+    gap: 32px;
+}
+
+.footer-marque {
+    font-size: 28px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.site-footer a {
+    color: var(--couleur-blanche);
+    overflow-wrap: anywhere;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+}
+
+.site-footer a:focus-visible {
+    outline: 3px solid var(--couleur-doree);
+    outline-offset: 4px;
+}
+
+.footer-contenu h2 {
+    margin: 0 0 16px;
+    font-size: 18px;
+}
+
+.footer-contenu p {
+    max-width: 380px;
+    margin: 16px 0 0;
+}
+
+.footer-mention {
+    margin-top: 32px;
+    margin-bottom: 0;
+    padding-top: 24px;
+    border-top: 1px solid #526478;
+    font-size: 14px;
+}

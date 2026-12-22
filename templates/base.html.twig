@@ -28,5 +28,34 @@
 
 
 
-<footer>Protect’Bat · Montarnaud</footer>
+<footer class="site-footer">
+    <div class="footer-contenu">
+        <div>
+            <a class="footer-marque" href="{{ path('app_accueil') }}">
+                Protect’Bat
+            </a>
+
+            <p>
+                Isolation extérieure, ravalement de façade
+                et étanchéité.
+            </p>
+        </div>
+
+        <div>
+            <h2>Nous contacter</h2>
+
+            <a href="mailto:Contact@protectbat.com">
+                Contact@protectbat.com
+            </a>
+
+            <p>Montarnaud · Montpellier · Sommières · Nîmes</p>
+        </div>
+    </div>
+
+    <p class="footer-mention">
+        © {{ 'now'|date('Y') }} Protect’Bat
+    </p>
+</footer>
+
+
 </body></html>
