@@ -1,0 +1,7 @@
+<article>
+<h2><a href="{{ path('app_chantier_show', {slug: chantier.slug}) }}">{{ chantier.titre }}</a></h2>
+<p>{{ chantier.ville }} · {{ chantier.annee }}</p>
+{% if chantier.avantCreation %}<p>Expérience de l’équipe · Chantier réalisé pour le compte d’une autre société, avant la création de Protect’Bat.</p>{% endif %}
+{% set couverture = chantier.couverture ?? (chantier.images|first ?: null) %}
+{% if couverture %}<img src="{{ couverture.url }}" alt="{{ couverture.alt }}" width="480" loading="lazy">{% endif %}
+</article>

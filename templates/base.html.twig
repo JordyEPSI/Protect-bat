@@ -1,0 +1,10 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Protect’Bat{% endblock %}</title>
+{% block stylesheets %}{% endblock %}
+{% block javascripts %}{% block importmap %}{{ importmap('app') }}{% endblock %}{% endblock %}
+</head><body>
+<header><nav aria-label="Navigation principale"><a href="{{ path('app_accueil') }}">Protect’Bat</a> · <a href="{{ path('app_prestations') }}">Prestations</a> · <a href="{{ path('app_chantiers') }}">Réalisations</a></nav></header>
+<main id="contenu">{% block body %}{% endblock %}</main>
+<footer>Protect’Bat · Montarnaud</footer>
+</body></html>

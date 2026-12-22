@@ -1,0 +1,10 @@
+{% extends 'base.html.twig' %}
+{% block body %}
+<h1>Isolation extérieure, façades et étanchéité</h1>
+<p>Protect’Bat · Montarnaud, Montpellier, Sommières et Nîmes.</p>
+<h2>Nos prestations</h2>
+{% for prestation in prestations %}<h3>{{ prestation.titre }}</h3><p>{{ prestation.description }}</p>{% else %}<p>Prestations à venir.</p>{% endfor %}
+<h2>Nos réalisations</h2>
+{% for chantier in chantiers %}{% include 'public/_chantier.html.twig' %}{% else %}<p>Réalisations à venir.</p>{% endfor %}
+{% for temoignage in temoignages %}<blockquote>{{ temoignage.contenu }}<footer>{{ temoignage.auteur }}{% if temoignage.note is not null %} · {{ temoignage.note }}/5{% endif %}</footer></blockquote>{% endfor %}
+{% endblock %}

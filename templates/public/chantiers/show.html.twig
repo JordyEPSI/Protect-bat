@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ chantier.titre }} · Protect’Bat{% endblock %}
+{% block body %}<h1>{{ chantier.titre }}</h1>
+{% include 'public/_chantier.html.twig' %}
+<p>{{ chantier.description }}</p>
+{% for titre, valeur in {'Travaux': chantier.travaux, 'Résistance thermique': chantier.resistanceThermique, 'Durée': chantier.duree, 'Points singuliers': chantier.pointsSinguliers, 'Résultats': chantier.resultats} %}
+{% if valeur %}<h2>{{ titre }}</h2><p>{{ valeur }}</p>{% endif %}{% endfor %}
+{% for image in chantier.imagesClassiques %}<figure><img src="{{ image.url }}" alt="{{ image.alt }}" width="480" loading="lazy">{% if image.legende %}<figcaption>{{ image.legende }}</figcaption>{% endif %}</figure>{% endfor %}
+{% for paire in chantier.pairesAvantApres %}
+<div>{% for phase in ['avant', 'apres'] %}{% set image = attribute(paire, phase) %}{% if image %}<figure><img src="{{ image.url }}" alt="{{ image.alt }}" width="480" loading="lazy"><figcaption>{{ phase == 'avant' ? 'Avant' : 'Après' }}</figcaption></figure>{% endif %}{% endfor %}</div>
+{% endfor %}{% endblock %}
