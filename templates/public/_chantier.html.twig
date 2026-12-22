@@ -1,7 +1,36 @@
-<article>
-<h2><a href="{{ path('app_chantier_show', {slug: chantier.slug}) }}">{{ chantier.titre }}</a></h2>
-<p>{{ chantier.ville }} · {{ chantier.annee }}</p>
-{% if chantier.avantCreation %}<p>Expérience de l’équipe · Chantier réalisé pour le compte d’une autre société, avant la création de Protect’Bat.</p>{% endif %}
-{% set couverture = chantier.couverture ?? (chantier.images|first ?: null) %}
-{% if couverture %}<img src="{{ couverture.url }}" alt="{{ couverture.alt }}" width="480" loading="lazy">{% endif %}
+<article class="chantier-carte">
+    {% set couverture = chantier.couverture
+        ?? (chantier.images|first ?: null) %}
+
+    {% if couverture %}
+        <img
+            class="chantier-photo"
+            src="{{ couverture.url }}"
+            alt="{{ couverture.alt }}"
+            loading="lazy"
+        >
+    {% else %}
+        <div class="chantier-photo chantier-photo-absente">
+            Photo à venir
+        </div>
+    {% endif %}
+
+    <div class="chantier-contenu">
+        <p class="chantier-localisation">
+            {{ chantier.ville }} · {{ chantier.annee }}
+        </p>
+
+        <h2 class="chantier-titre">
+            <a href="{{ path('app_chantier_show', {slug: chantier.slug}) }}">
+                {{ chantier.titre }}
+            </a>
+        </h2>
+
+        {% if chantier.avantCreation %}
+            <p class="chantier-historique">
+                Expérience de l’équipe · Réalisé pour une autre société,
+                avant la création de Protect’Bat.
+            </p>
+        {% endif %}
+    </div>
 </article>

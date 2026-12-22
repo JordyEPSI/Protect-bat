@@ -1,10 +1,63 @@
 {% extends 'base.html.twig' %}
 {% block body %}
-<h1>Isolation extérieure, façades et étanchéité</h1>
-<p>Protect’Bat · Montarnaud, Montpellier, Sommières et Nîmes.</p>
-<h2>Nos prestations</h2>
+<section class="introduction" aria-labelledby="titre-accueil">
+    <p class="introduction-zone">Montarnaud et ses alentours</p>
+
+    <h1 id="titre-accueil">
+        Votre façade,<br>
+        <span>mieux isolée.</span>
+    </h1>
+
+    <p class="introduction-description">
+        Isolation thermique par l’extérieur, ravalement de façade
+        et étanchéité à Montpellier, Sommières et Nîmes.
+    </p>
+
+    <a class="bouton-principal" href="{{ path('app_chantiers') }}">
+        Découvrir nos réalisations
+    </a>
+</section>
+
+
+<section class="prestations" aria-labelledby="titre-prestations">
+    <h2 id="titre-prestations">Nos prestations</h2>
+
+    <div class="prestations-grille">
+        {% for prestation in prestations %}
+            <article class="prestation-carte">
+                <span class="prestation-numero" aria-hidden="true">
+                    {{ '%02d'|format(loop.index) }}
+                </span>
+
+                <h3>{{ prestation.titre }}</h3>
+                <p>{{ prestation.description }}</p>
+            </article>
+        {% else %}
+            <p>Nos prestations seront bientôt disponibles.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+
 {% for prestation in prestations %}<h3>{{ prestation.titre }}</h3><p>{{ prestation.description }}</p>{% else %}<p>Prestations à venir.</p>{% endfor %}
-<h2>Nos réalisations</h2>
+
+
+
+<section class="realisations" aria-labelledby="titre-realisations">
+    <h2 id="titre-realisations">Nos réalisations</h2>
+
+    <div class="realisations-grille">
+        {% for chantier in chantiers %}
+            {% include 'public/_chantier.html.twig' %}
+        {% else %}
+            <p>Nos réalisations seront bientôt disponibles.</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+
 {% for chantier in chantiers %}{% include 'public/_chantier.html.twig' %}{% else %}<p>Réalisations à venir.</p>{% endfor %}
 {% for temoignage in temoignages %}<blockquote>{{ temoignage.contenu }}<footer>{{ temoignage.auteur }}{% if temoignage.note is not null %} · {{ temoignage.note }}/5{% endif %}</footer></blockquote>{% endfor %}
 {% endblock %}

@@ -4,7 +4,29 @@
 {% block stylesheets %}{% endblock %}
 {% block javascripts %}{% block importmap %}{{ importmap('app') }}{% endblock %}{% endblock %}
 </head><body>
-<header><nav aria-label="Navigation principale"><a href="{{ path('app_accueil') }}">Protect’Bat</a> · <a href="{{ path('app_prestations') }}">Prestations</a> · <a href="{{ path('app_chantiers') }}">Réalisations</a></nav></header>
-<main id="contenu">{% block body %}{% endblock %}</main>
+<header class="site-header">
+    <div class="header-contenu">
+        <a class="marque" href="{{ path('app_accueil') }}">
+            Protect’Bat
+        </a>
+
+        <nav class="navigation" aria-label="Navigation principale">
+            <a href="{{ path('app_accueil') }}">Accueil</a>
+            <a href="{{ path('app_prestations') }}">Nos prestations</a>
+            <a href="{{ path('app_chantiers') }}">Nos réalisations</a>
+        </nav>
+    </div>
+</header>
+
+
+
+<main id="contenu">
+    {% block body %}{% endblock %}
+</main>
+
+
+
+
+
 <footer>Protect’Bat · Montarnaud</footer>
 </body></html>

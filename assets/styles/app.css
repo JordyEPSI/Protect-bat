@@ -1,1 +1,288 @@
-body { font: 1rem/1.6 system-ui, sans-serif; color: #172e45; background: #faf6eb; max-width: 70rem; margin: auto; padding: 1.5rem; } img { max-width: 100%; height: auto; } a { color: #075fda; } article { margin-block: 2rem; }
+/* Couleurs et dimensions communes du site */
+:root {
+    --couleur-marine: #172e45;
+    --couleur-bleue: #075fda;
+    --couleur-creme: #faf6eb;
+    --couleur-blanche: #ffffff;
+    --couleur-doree: #d9a13f;
+
+    --largeur-contenu: 1200px;
+    --arrondi: 8px;
+}
+
+/* Inclure les bordures et espacements dans les dimensions */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--couleur-creme);
+    color: var(--couleur-marine);
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+header,
+main,
+footer {
+    width: min(100% - 32px, var(--largeur-contenu));
+    margin-inline: auto;
+}
+
+a {
+    color: var(--couleur-bleue);
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+article {
+    margin-block: 32px;
+}
+
+/* En-tête commun à toutes les pages */
+.site-header {
+    width: 100%;
+    background-color: var(--couleur-blanche);
+    border-bottom: 1px solid #dce2e8;
+}
+
+.header-contenu {
+    width: min(100% - 32px, var(--largeur-contenu));
+    margin-inline: auto;
+    min-height: 88px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.marque {
+    color: var(--couleur-marine);
+    font-size: 28px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.navigation {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.navigation a {
+    color: var(--couleur-marine);
+    font-weight: 600;
+    text-decoration: none;
+    padding-block: 8px;
+}
+
+.navigation a:hover {
+    color: var(--couleur-bleue);
+}
+
+.marque:focus-visible,
+.navigation a:focus-visible {
+    outline: 3px solid var(--couleur-bleue);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+/* Navigation adaptée aux petits écrans */
+@media (max-width: 700px) {
+    .header-contenu {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-block: 16px;
+        gap: 8px;
+    }
+
+    .navigation {
+        gap: 8px 20px;
+    }
+}
+
+/* Introduction de la page d’accueil */
+.introduction {
+    padding-block: clamp(48px, 8vw, 112px);
+}
+
+.introduction-zone {
+    margin: 0 0 24px;
+    color: var(--couleur-bleue);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.introduction h1 {
+    margin: 0 0 24px;
+    font-size: clamp(40px, 6vw, 80px);
+    line-height: 1.1;
+    letter-spacing: -2px;
+}
+
+.introduction h1 span {
+    color: var(--couleur-bleue);
+}
+
+.introduction-description {
+    max-width: 560px;
+    margin: 0 0 32px;
+    font-size: 18px;
+}
+
+.bouton-principal {
+    display: inline-flex;
+    padding: 14px 24px;
+    border-radius: var(--arrondi);
+    background-color: var(--couleur-bleue);
+    color: var(--couleur-blanche);
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 150ms ease;
+}
+
+.bouton-principal:hover {
+    background-color: var(--couleur-marine);
+}
+
+.bouton-principal:focus-visible {
+    outline: 3px solid var(--couleur-marine);
+    outline-offset: 4px;
+}
+
+/* Présentation des prestations */
+.prestations {
+    padding-block: 48px;
+}
+
+.prestations h2 {
+    margin: 0 0 32px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.prestations-grille {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 260px), 1fr)
+    );
+    gap: 24px;
+}
+
+.prestation-carte {
+    margin: 0;
+    padding: 32px;
+    border: 1px solid #dce2e8;
+    border-radius: var(--arrondi);
+    background-color: var(--couleur-blanche);
+}
+
+.prestation-numero {
+    display: block;
+    margin-bottom: 24px;
+    color: var(--couleur-bleue);
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.prestation-carte h3 {
+    margin: 0 0 16px;
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.prestation-carte p {
+    margin: 0;
+    color: #485a6a;
+}
+
+/* Cartes des réalisations */
+.realisations {
+    padding-block: 48px;
+}
+
+.realisations > h2 {
+    margin: 0 0 32px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.realisations-grille {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 280px), 1fr)
+    );
+    gap: 24px;
+}
+
+.chantier-carte {
+    margin: 0;
+    overflow: hidden;
+    border: 1px solid #dce2e8;
+    border-radius: var(--arrondi);
+    background-color: var(--couleur-blanche);
+}
+
+.chantier-photo {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.chantier-photo-absente {
+    display: grid;
+    place-items: center;
+    background-color: #e8edf2;
+    color: #485a6a;
+}
+
+.chantier-contenu {
+    padding: 24px;
+}
+
+.chantier-localisation {
+    margin: 0 0 8px;
+    color: #485a6a;
+    font-size: 14px;
+}
+
+.chantier-titre {
+    margin: 0;
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+.chantier-titre a {
+    color: var(--couleur-marine);
+    text-decoration: none;
+}
+
+.chantier-titre a:hover {
+    text-decoration: underline;
+}
+
+.chantier-titre a:focus-visible {
+    outline: 3px solid var(--couleur-bleue);
+    outline-offset: 4px;
+}
+
+.chantier-historique {
+    margin: 20px 0 0;
+    padding: 12px;
+    border-left: 3px solid var(--couleur-doree);
+    background-color: var(--couleur-creme);
+    font-size: 14px;
+}
