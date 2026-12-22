@@ -14,11 +14,12 @@ class FoundationTest extends WebTestCase
         $metadata = $em->getMetadataFactory()->getAllMetadata();
         self::assertCount(7, $metadata);
         self::assertSame([], (new \Doctrine\ORM\Tools\SchemaValidator($em))->validateMapping());
+        $em->getConfiguration()->setUseSchemaEditorApi(true);
         (new SchemaTool($em))->createSchema($metadata);
 
         $prestation = (new Prestation())->setSlug('ite')->setTitre('ITE')->setPublie(true);
         $chantier = (new Chantier())->setSlug('immeuble-2025')->setTitre('Immeuble collectif')->setAnnee(2025)->setVille('Montpellier')->setAvantCreation(true)->setPublie(true)->addPrestation($prestation);
-        $photo = (new ChantierImage())->setNomStocke('ab12.webp')->setAlt('Façade');
+        $photo = (new ChantierImage())->setNomStocke('ab12.webp')->setAlt('Faï¿½ade');
         $chantier->addImage($photo)->setCouverture($photo);
         $hidden = (new Chantier())->setSlug('brouillon')->setTitre('Brouillon');
         $demande = (new DemandeDevis())->setNom('Test')->setEmail('test@example.com')->setTelephone('0600000000')->setVille('Montpellier')->setConsentementRGPD(true);
