@@ -348,3 +348,53 @@ article {
     border-top: 1px solid #526478;
     font-size: 14px;
 }
+
+/* Témoignages clients */
+.temoignages {
+    padding-block: 48px;
+}
+
+.temoignages h2 {
+    margin: 0 0 32px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.temoignages-grille {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 300px), 1fr)
+    );
+    gap: 24px;
+}
+
+.temoignage-carte {
+    margin: 0;
+    padding: 32px;
+    border: 1px solid #dce2e8;
+    border-radius: var(--arrondi);
+    background-color: var(--couleur-blanche);
+}
+
+.temoignage-note {
+    margin: 0 0 16px;
+    color: var(--couleur-bleue);
+    font-weight: 700;
+}
+
+.temoignage-carte blockquote {
+    margin: 0 0 24px;
+}
+
+.temoignage-carte blockquote p {
+    margin: 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.temoignage-carte figcaption span {
+    display: block;
+    margin-top: 4px;
+    color: #485a6a;
+}

@@ -59,5 +59,37 @@
 
 
 {% for chantier in chantiers %}{% include 'public/_chantier.html.twig' %}{% else %}<p>Réalisations à venir.</p>{% endfor %}
-{% for temoignage in temoignages %}<blockquote>{{ temoignage.contenu }}<footer>{{ temoignage.auteur }}{% if temoignage.note is not null %} · {{ temoignage.note }}/5{% endif %}</footer></blockquote>{% endfor %}
+
+
+{% if temoignages is not empty %}
+    <section class="temoignages" aria-labelledby="titre-temoignages">
+        <h2 id="titre-temoignages">Ils nous font confiance</h2>
+
+        <div class="temoignages-grille">
+            {% for temoignage in temoignages %}
+                <figure class="temoignage-carte">
+                    {% if temoignage.note is not null %}
+                        <p class="temoignage-note">
+                            Note : {{ temoignage.note }} sur 5
+                        </p>
+                    {% endif %}
+
+                    <blockquote>
+                        <p>{{ temoignage.contenu }}</p>
+                    </blockquote>
+
+                    <figcaption>
+                        <strong>{{ temoignage.auteur }}</strong>
+
+                        {% if temoignage.fonction %}
+                            <span>{{ temoignage.fonction }}</span>
+                        {% endif %}
+                    </figcaption>
+                </figure>
+            {% endfor %}
+        </div>
+    </section>
+{% endif %}
+
+
 {% endblock %}
