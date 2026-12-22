@@ -34,7 +34,7 @@ Sans Symfony CLI, utiliser en développement php -S 127.0.0.1:8000 -t public pub
 - Symfony 7.4.27, Doctrine ORM 3.8 et AssetMapper/importmap.
 - Résolution Composer ciblant PHP 8.3.32.
 - Entités User, Prestation, Chantier, ChantierImage, Temoignage, DemandeDevis, PieceJointe.
-- Migration initiale pour SQLite et MySQL/MariaDB. Exécutée et validée sur SQLite seulement. MySQL doit être vérifié avant intégration.
+- Migration initiale pour SQLite et MySQL/MariaDB. Exécutée et validée sur SQLite et sur MySQL 8.4 (tables en utf8mb4, 22 décembre 2026).
 - Routes GET app_accueil /, app_prestations /prestations, app_chantiers /realisations, app_chantier_show /realisations/{slug}.
 - Templates aux chemins convenus, avec mentions historiques et états vides. Affichage volontairement élémentaire pour commencer le design.
 - app:seed-demo, uniquement en environnement dev, ajoute trois prestations et cinq chantiers sans effacer les données. Il ne crée ni compte ni témoignage.
