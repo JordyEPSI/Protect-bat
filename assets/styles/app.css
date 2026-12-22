@@ -398,3 +398,90 @@ article {
     margin-top: 4px;
     color: #485a6a;
 }
+
+/* Les cinq engagements */
+.engagements {
+    padding-block: 48px;
+}
+
+.engagements h2 {
+    margin: 0 0 32px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.engagements-liste {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 190px), 1fr)
+    );
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.engagement {
+    padding: 24px;
+    border: 1px solid #dce2e8;
+    border-top: 3px solid var(--couleur-doree);
+    border-radius: var(--arrondi);
+    background-color: var(--couleur-blanche);
+}
+
+.engagement-numero {
+    display: block;
+    margin-bottom: 16px;
+    color: var(--couleur-bleue);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.engagement h3 {
+    margin: 0;
+    font-size: 18px;
+    overflow-wrap: anywhere;
+}
+
+/* Contact en bas de l’accueil */
+.contact-accueil {
+    margin-top: 48px;
+    padding: clamp(24px, 5vw, 56px);
+    border-radius: var(--arrondi);
+    background-color: var(--couleur-marine);
+    color: var(--couleur-blanche);
+}
+
+.contact-accueil h2 {
+    margin: 0 0 16px;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.2;
+}
+
+.contact-accueil p {
+    max-width: 600px;
+    margin: 0 0 24px;
+}
+
+.contact-accueil .bouton-principal {
+    background-color: var(--couleur-blanche);
+    color: var(--couleur-marine);
+}
+
+.contact-accueil .bouton-principal:hover {
+    background-color: var(--couleur-creme);
+}
+
+.contact-accueil .bouton-principal:focus-visible {
+    outline-color: var(--couleur-doree);
+}
+
+/* Page ou rubrique active dans la navigation */
+.navigation a[aria-current="page"],
+.navigation a.navigation-active {
+    color: var(--couleur-bleue);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 8px;
+}

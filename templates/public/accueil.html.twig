@@ -40,8 +40,27 @@
 
 
 
-{% for prestation in prestations %}<h3>{{ prestation.titre }}</h3><p>{{ prestation.description }}</p>{% else %}<p>Prestations à venir.</p>{% endfor %}
+<section class="engagements" aria-labelledby="titre-engagements">
+    <h2 id="titre-engagements">Nos engagements</h2>
 
+    <ol class="engagements-liste">
+        {% for engagement in [
+            'Qualité',
+            'Ponctualité',
+            'Expertise',
+            'Accompagnement',
+            'Paiement'
+        ] %}
+            <li class="engagement">
+                <span class="engagement-numero" aria-hidden="true">
+                    {{ '%02d'|format(loop.index) }}
+                </span>
+
+                <h3>{{ engagement }}</h3>
+            </li>
+        {% endfor %}
+    </ol>
+</section>
 
 
 <section class="realisations" aria-labelledby="titre-realisations">
@@ -90,6 +109,24 @@
         </div>
     </section>
 {% endif %}
+
+
+<section class="contact-accueil" aria-labelledby="titre-contact">
+    <h2 id="titre-contact">Un projet de rénovation ?</h2>
+
+    <p>
+        Vous envisagez des travaux d’isolation, de façade
+        ou d’étanchéité ? Contactez-nous pour un diagnostic gratuit.
+    </p>
+
+    <a
+        class="bouton-principal"
+        href="mailto:Contact@protectbat.com?subject=Demande%20de%20diagnostic"
+    >
+        Nous contacter par e-mail
+    </a>
+</section>
+
 
 
 {% endblock %}

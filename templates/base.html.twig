@@ -11,10 +11,41 @@
         </a>
 
         <nav class="navigation" aria-label="Navigation principale">
-            <a href="{{ path('app_accueil') }}">Accueil</a>
-            <a href="{{ path('app_prestations') }}">Nos prestations</a>
-            <a href="{{ path('app_chantiers') }}">Nos réalisations</a>
-        </nav>
+    {% set routeActuelle = app.request.attributes.get('_route') %}
+
+    <a
+        href="{{ path('app_accueil') }}"
+        {% if routeActuelle == 'app_accueil' %}
+            aria-current="page"
+        {% endif %}
+    >
+        Accueil
+    </a>
+
+    <a
+        href="{{ path('app_prestations') }}"
+        {% if routeActuelle == 'app_prestations' %}
+            aria-current="page"
+        {% endif %}
+    >
+        Nos prestations
+    </a>
+
+    <a
+        href="{{ path('app_chantiers') }}"
+        {% if routeActuelle in ['app_chantiers', 'app_chantier_show'] %}
+            class="navigation-active"
+        {% endif %}
+        {% if routeActuelle == 'app_chantiers' %}
+            aria-current="page"
+        {% endif %}
+    >
+        Nos réalisations
+    </a>
+</nav>
+
+
+
     </div>
 </header>
 
