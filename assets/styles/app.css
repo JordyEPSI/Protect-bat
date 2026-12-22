@@ -589,3 +589,64 @@ article {
 .fiche-photos figcaption {
     padding-block: 12px;
 }
+
+
+/* Accès direct au contenu pour la navigation au clavier */
+.lien-evitement {
+    position: absolute;
+    top: 8px;
+    left: 16px;
+    z-index: 1000;
+    padding: 12px 20px;
+    border-radius: var(--arrondi);
+    background-color: var(--couleur-marine);
+    color: var(--couleur-blanche);
+    font-weight: 700;
+    text-decoration: none;
+    transform: translateY(-200%);
+}
+
+.lien-evitement:focus {
+    transform: translateY(0);
+    outline: 3px solid var(--couleur-doree);
+    outline-offset: 3px;
+}
+
+/* Apparition douce de l’introduction */
+@keyframes apparition-introduction {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .introduction {
+        animation: apparition-introduction 500ms ease-out;
+    }
+}
+
+
+/* Apparition des sections au défilement */
+@keyframes apparition-section {
+    from {
+        opacity: 0.4;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .section-apparition {
+        animation: apparition-section 550ms ease-out;
+    }
+}

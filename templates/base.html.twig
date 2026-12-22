@@ -4,6 +4,16 @@
 {% block stylesheets %}{% endblock %}
 {% block javascripts %}{% block importmap %}{{ importmap('app') }}{% endblock %}{% endblock %}
 </head><body>
+
+
+<a class="lien-evitement" href="#contenu">
+    Aller au contenu
+</a>
+
+
+
+
+
 <header class="site-header">
     <div class="header-contenu">
         <a class="marque" href="{{ path('app_accueil') }}">
@@ -51,7 +61,7 @@
 
 
 
-<main id="contenu">
+<main id="contenu" tabindex="-1">
     {% block body %}{% endblock %}
 </main>
 
