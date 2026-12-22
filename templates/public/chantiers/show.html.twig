@@ -1,11 +1,104 @@
 {% extends 'base.html.twig' %}
+
 {% block title %}{{ chantier.titre }} · Protect’Bat{% endblock %}
-{% block body %}<h1>{{ chantier.titre }}</h1>
-{% include 'public/_chantier.html.twig' %}
-<p>{{ chantier.description }}</p>
-{% for titre, valeur in {'Travaux': chantier.travaux, 'Résistance thermique': chantier.resistanceThermique, 'Durée': chantier.duree, 'Points singuliers': chantier.pointsSinguliers, 'Résultats': chantier.resultats} %}
-{% if valeur %}<h2>{{ titre }}</h2><p>{{ valeur }}</p>{% endif %}{% endfor %}
-{% for image in chantier.imagesClassiques %}<figure><img src="{{ image.url }}" alt="{{ image.alt }}" width="480" loading="lazy">{% if image.legende %}<figcaption>{{ image.legende }}</figcaption>{% endif %}</figure>{% endfor %}
-{% for paire in chantier.pairesAvantApres %}
-<div>{% for phase in ['avant', 'apres'] %}{% set image = attribute(paire, phase) %}{% if image %}<figure><img src="{{ image.url }}" alt="{{ image.alt }}" width="480" loading="lazy"><figcaption>{{ phase == 'avant' ? 'Avant' : 'Après' }}</figcaption></figure>{% endif %}{% endfor %}</div>
-{% endfor %}{% endblock %}
+
+{% block body %}
+    <article class="fiche-chantier">
+        <a href="{{ path('app_chantiers') }}">
+            ← Toutes les réalisations
+        </a>
+
+        <div class="page-introduction">
+            <p class="introduction-zone">
+                {{ chantier.ville }} · {{ chantier.annee }}
+            </p>
+
+            <h1>{{ chantier.titre }}</h1>
+
+            {% if chantier.avantCreation %}
+                <p class="chantier-historique">
+                    Expérience de l’équipe · Réalisé pour une autre
+                    société, avant la création de Protect’Bat.
+                </p>
+            {% endif %}
+        </div>
+
+        {% if chantier.description %}
+            <p class="fiche-description">{{ chantier.description }}</p>
+        {% endif %}
+
+        {% if chantier.prestations is not empty %}
+            <ul class="fiche-prestations" aria-label="Prestations réalisées">
+                {% for prestation in chantier.prestations %}
+                    <li>{{ prestation.titre }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="fiche-informations">
+            {% for titre, valeur in {
+                'Travaux réalisés': chantier.travaux,
+                'Résistance thermique': chantier.resistanceThermique,
+                'Durée du chantier': chantier.duree,
+                'Points singuliers': chantier.pointsSinguliers,
+                'Résultats': chantier.resultats
+            } %}
+                {% if valeur %}
+                    <section class="fiche-information">
+                        <h2>{{ titre }}</h2>
+                        <p>{{ valeur }}</p>
+                    </section>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        {% if chantier.imagesClassiques is not empty %}
+            <section class="fiche-galerie">
+                <h2>Le chantier en images</h2>
+
+                <div class="fiche-photos">
+                    {% for image in chantier.imagesClassiques %}
+                        <figure>
+                            <img src="{{ image.url }}"
+                                 alt="{{ image.alt }}"
+                                 loading="lazy">
+
+                            {% if image.legende %}
+                                <figcaption>{{ image.legende }}</figcaption>
+                            {% endif %}
+                        </figure>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+        {% if chantier.pairesAvantApres is not empty %}
+            <section class="fiche-galerie">
+                <h2>Avant et après les travaux</h2>
+
+                {% for paire in chantier.pairesAvantApres %}
+                    <div class="fiche-photos">
+                        {% for phase in ['avant', 'apres'] %}
+                            {% set image = attribute(paire, phase) %}
+
+                            {% if image %}
+                                <figure>
+                                    <img src="{{ image.url }}"
+                                         alt="{{ image.alt }}"
+                                         loading="lazy">
+
+                                    <figcaption>
+                                        {{ phase == 'avant' ? 'Avant' : 'Après' }}
+                                        {% if image.legende %}
+                                            · {{ image.legende }}
+                                        {% endif %}
+                                    </figcaption>
+                                </figure>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+            </section>
+        {% endif %}
+    </article>
+{% endblock %}

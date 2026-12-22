@@ -1,2 +1,30 @@
-{% extends 'base.html.twig' %}{% block body %}<h1>Nos réalisations</h1>
-{% for chantier in chantiers %}{% include 'public/_chantier.html.twig' %}{% else %}<p>Réalisations à venir.</p>{% endfor %}{% endblock %}
+{% extends 'base.html.twig' %}
+
+{% block title %}Nos réalisations · Protect’Bat{% endblock %}
+
+{% block body %}
+    <section class="page-realisations"
+             aria-labelledby="titre-page-realisations">
+
+        <div class="page-introduction">
+            <p class="introduction-zone">Nos chantiers</p>
+
+            <h1 id="titre-page-realisations">Nos réalisations</h1>
+
+            <p>
+                Découvrez nos chantiers d’isolation extérieure,
+                de ravalement et d’étanchéité.
+                Les expériences antérieures à la création
+                de Protect’Bat sont signalées sur les fiches.
+            </p>
+        </div>
+
+        <div class="realisations-grille">
+            {% for chantier in chantiers %}
+                {% include 'public/_chantier.html.twig' %}
+            {% else %}
+                <p>Nos réalisations seront bientôt disponibles.</p>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

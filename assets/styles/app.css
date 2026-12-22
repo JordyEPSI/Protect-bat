@@ -489,7 +489,8 @@ article {
 
 
 /* Présentation des pages intérieures */
-.page-prestations {
+.page-prestations,
+.page-realisations {
     padding-block: 56px;
 }
 
@@ -507,4 +508,84 @@ article {
 .page-introduction > p:last-child {
     margin: 0;
     font-size: 18px;
+}
+
+
+/* Fiche détaillée d’un chantier */
+.fiche-chantier {
+    margin: 0;
+    padding-block: 48px;
+}
+
+.fiche-chantier .page-introduction {
+    margin-top: 32px;
+}
+
+.fiche-description {
+    max-width: 760px;
+    white-space: pre-line;
+}
+
+.fiche-prestations {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0;
+    list-style: none;
+}
+
+.fiche-prestations li {
+    padding: 8px 16px;
+    border-radius: var(--arrondi);
+    background-color: var(--couleur-blanche);
+    border: 1px solid #dce2e8;
+}
+
+.fiche-informations,
+.fiche-photos {
+    display: grid;
+    grid-template-columns: repeat(
+        auto-fit,
+        minmax(min(100%, 300px), 1fr)
+    );
+    gap: 24px;
+}
+
+.fiche-information {
+    padding: 24px;
+    border-radius: var(--arrondi);
+    background-color: var(--couleur-blanche);
+}
+
+.fiche-information h2 {
+    margin: 0 0 12px;
+    font-size: 22px;
+}
+
+.fiche-information p {
+    margin: 0;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.fiche-galerie {
+    margin-top: 40px;
+}
+
+.fiche-photos {
+    margin-bottom: 24px;
+}
+
+.fiche-photos figure {
+    min-width: 0;
+    margin: 0;
+}
+
+.fiche-photos img {
+    width: 100%;
+    border-radius: var(--arrondi);
+}
+
+.fiche-photos figcaption {
+    padding-block: 12px;
 }
