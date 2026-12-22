@@ -197,6 +197,7 @@ article {
     font-weight: 700;
 }
 
+.prestation-carte h2,
 .prestation-carte h3 {
     margin: 0 0 16px;
     font-size: 22px;
@@ -484,4 +485,26 @@ article {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 8px;
+}
+
+
+/* Présentation des pages intérieures */
+.page-prestations {
+    padding-block: 56px;
+}
+
+.page-introduction {
+    max-width: 720px;
+    margin-bottom: 40px;
+}
+
+.page-introduction h1 {
+    margin: 0 0 24px;
+    font-size: clamp(36px, 5vw, 64px);
+    line-height: 1.1;
+}
+
+.page-introduction > p:last-child {
+    margin: 0;
+    font-size: 18px;
 }
