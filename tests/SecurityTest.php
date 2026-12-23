@@ -24,6 +24,11 @@ class SecurityTest extends WebTestCase
 
         $client->request('GET', '/connexion');
         self::assertResponseIsSuccessful();
+        
+        $client->request('GET', '/deconnexion');
+        self::assertResponseRedirects('/');
+        $client->request('GET', '/admin');
+        self::assertResponseRedirects('/connexion');
 
         $admin = (new User())->setEmail('admin@example.com')->setRoles(['ROLE_ADMIN'])->setPassword('hash-de-test');
         $em->persist($admin);
@@ -32,5 +37,7 @@ class SecurityTest extends WebTestCase
         $client->loginUser($admin);
         $client->request('GET', '/admin');
         self::assertResponseIsSuccessful();
+
+        
     }
 }
