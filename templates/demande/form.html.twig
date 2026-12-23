@@ -1,0 +1,11 @@
+{% extends 'base.html.twig' %}
+{% block title %}{{ type == 'devis' ? 'Demande de devis' : 'Demande de diagnostic' }} · Protect’Bat{% endblock %}
+{% block body %}
+<h1>{{ type == 'devis' ? 'Demander un devis' : 'Demander un diagnostic' }}</h1>
+{% for message in app.flashes('success') %}<p role="status">{{ message }}</p>{% endfor %}
+{% for message in app.flashes('error') %}<p role="alert">{{ message }}</p>{% endfor %}
+{{ form_start(form) }}
+    {{ form_widget(form) }}
+    <button type="submit">Envoyer ma demande</button>
+{{ form_end(form) }}
+{% endblock %}

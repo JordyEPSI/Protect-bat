@@ -1,0 +1,16 @@
+framework:
+    rate_limiter:
+        demande:
+            policy: 'sliding_window'
+            limit: 5
+            interval: '1 hour'
+
+when@test:
+    framework:
+        cache:
+            pools:
+                cache.demande_test:
+                    adapter: cache.adapter.array
+        rate_limiter:
+            demande:
+                cache_pool: cache.demande_test
