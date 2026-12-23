@@ -17,6 +17,7 @@ class SecurityTest extends WebTestCase
         }
         $em->getConfiguration()->setSchemaAssetsFilter(static fn (): bool => true);
 
+        $em->getConfiguration()->setUseSchemaEditorApi(true);
         (new SchemaTool($em))->createSchema($em->getMetadataFactory()->getAllMetadata());
 
         $client->request('GET', '/admin');
